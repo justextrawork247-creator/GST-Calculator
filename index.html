@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My GST Calculator</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #eef3f8;
+  padding: 20px;
+}
+
+.container {
+  max-width: 420px;
+  margin: 30px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px #0002;
+}
+
+h1 {
+  text-align: center;
+  color: #174ea6;
+}
+
+label {
+  display: block;
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+input, select, button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 7px;
+  box-sizing: border-box;
+  border: 1px solid #ccc;
+  border-radius: 7px;
+  font-size: 16px;
+}
+
+button {
+  background: #174ea6;
+  color: white;
+  border: none;
+  margin-top: 22px;
+  cursor: pointer;
+}
+
+.result {
+  background: #eef5ff;
+  padding: 15px;
+  margin-top: 20px;
+  border-radius: 9px;
+}
+
+.result p {
+  display: flex;
+  justify-content: space-between;
+}
+
+.total {
+  font-size: 21px;
+  font-weight: bold;
+  color: #174ea6;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>GST Calculator</h1>
+<p style="text-align:center">My First Web Project</p>
+
+<label>Taxable Amount (₹)</label>
+<input type="number" id="amount"
+placeholder="Enter amount" min="0" step="0.01">
+
+<label>GST Rate</label>
+<select id="rate">
+<option value="5">5%</option>
+<option value="12">12%</option>
+<option value="18" selected>18%</option>
+<option value="28">28%</option>
+</select>
+
+<label>GST Type</label>
+<select id="type">
+<option value="intra">CGST + SGST</option>
+<option value="inter">IGST</option>
+</select>
+
+<button onclick="calculateGST()">Calculate GST</button>
+
+<div class="result" id="result" hidden>
+
+<p><span>Taxable Amount</span>
+<strong id="taxable">₹0.00</strong></p>
+
+<p><span>CGST</span>
+<strong id="cgst">₹0.00</strong></p>
+
+<p><span>SGST</span>
+<strong id="sgst">₹0.00</strong></p>
+
+<p><span>IGST</span>
+<strong id="igst">₹0.00</strong></p>
+
+<hr>
+
+<p><span>Total GST</span>
+<strong id="tax">₹0.00</strong></p>
+
+<p class="total"><span>Final Amount</span>
+<strong id="total">₹0.00</strong></p>
+
+</div>
+</div>
+
+<script>
+function calculateGST() {
+
+  const amount = Number(document.getElementById("amount").value);
+  const rate = Number(document.getElementById("rate").value);
+  const type = document.getElementById("type").value;
+
+  if (!Number.isFinite(amount) ||
+      amount <= 0) {
+    alert("Please enter a valid amount.");
+    return;
+  }
+
+  const gst = amount * rate / 100;
+
+  let cgst = 0;
+  let sgst = 0;
+  let igst = 0;
+
+  if (type === "intra") {
+    cgst = gst / 2;
+    sgst = gst / 2;
+  } else {
+    igst = gst;
+  }
+
+  const total = amount + gst;
+
+  const money = value =>
+    "₹" + value.toFixed(2);
+
+  document.getElementById("taxable").textContent =
+    money(amount);
+
+  document.getElementById("cgst").textContent =
+    money(cgst);
+
+  document.getElementById("sgst").textContent =
+    money(sgst);
+
+  document.getElementById("igst").textContent =
+    money(igst);
+
+  document.getElementById("tax").textContent =
+    money(gst);
+
+  document.getElementById("total").textContent =
+    money(total);
+
+  document.getElementById("result").hidden = false;
+}
+</script>
+
+</body>
+</html>
